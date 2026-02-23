@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para el amor de mi vida 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Cormorant Garamond', serif;
+    background:#f4efe8;
+    color:#4e4039;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+.hidden{
+    display:none;
+}
+
+section{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+}
+
+/* Pantalla contraseña */
+#bloqueo{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#f4efe8;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+input{
+    padding:12px 20px;
+    border-radius:30px;
+    border:1px solid #cfc3b6;
+    text-align:center;
+    margin-top:15px;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 30px;
+    border:none;
+    border-radius:40px;
+    background:#d8cfc4;
+    cursor:pointer;
+    font-family:'Playfair Display', serif;
+}
+
+.mensaje{
+    font-family:'Playfair Display', serif;
+    font-size:30px;
+    max-width:700px;
+    line-height:1.6;
+}
+
+.pasar{
+    margin-top:40px;
+    font-size:14px;
+    letter-spacing:2px;
+    cursor:pointer;
+}
+
+.galeria img{
+    max-width:320px;
+    width:90%;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+#contador{
+    font-size:22px;
+    margin-top:20px;
+}
+
+.carta-container{
+    max-width:800px;
+    background:#fffdf9;
+    padding:50px;
+    border-radius:10px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    line-height:1.8;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 BLOQUEO -->
+<div id="bloqueo">
+    <h2>Ingresa nuestra fecha 🤍</h2>
+    <input type="password" id="password" placeholder="17-08-2025">
+    <button onclick="verificar()">Entrar</button>
+    <p id="error"></p>
+</div>
+
+<!-- 🎵 Spotify -->
+<iframe id="spotifyPlayer"
+style="display:none;border-radius:12px"
+src="https://open.spotify.com/embed/track/0ei64Ivi3kxqHaQuYByc79"
+width="300" height="80"
+allow="autoplay; encrypted-media">
+</iframe>
+
+<!-- PANTALLA 1 -->
+<section id="pantalla1" class="hidden">
+    <div class="mensaje">
+        Hola amor de mi vida,<br><br>
+        felices 6 meses.<br><br>
+        Me siento afortunada de poder compartir mi vida y seguir eligiéndote el resto que me queda.
+    </div>
+
+    <div class="pasar" onclick="mostrarGaleria()">— continuar —</div>
+</section>
+
+<!-- PANTALLA 2 GALERIA -->
+<section id="pantalla2" class="hidden">
+    <div class="galeria">
+        <img id="fotoActual" src="foto1.jpeg" alt="Nuestra foto">
+    </div>
+    <div class="pasar" onclick="siguienteFoto()">siguiente</div>
+</section>
+
+<!-- PANTALLA 3 CONTADOR -->
+<section id="pantalla3" class="hidden">
+    <h2>Desde que empezamos a hablar 🤍</h2>
+    <div id="contador"></div>
+    <p style="margin-top:30px;">
+        Te amo hasta la luna ida y vuelta,<br>
+        de la mano a pasitos de tortuga 🐢
+    </p>
+
+    <div class="pasar" onclick="mostrarCarta()">abrir carta</div>
+</section>
+
+<!-- PANTALLA 4 CARTA -->
+<section id="pantalla4" class="hidden">
+    <div class="carta-container">
+        Hola mi zapallín,<br><br>
+
+        No sé cuándo vas a leer esto porque todavía no sé cuándo lo voy a tener listo. Es algo que vengo intentando desarrollar hace un tiempo largo para que tengas un lugar virtual en donde puedas saber de verdad lo importante que sos para mí y lo feliz que me hacés.<br><br>
+
+        Nunca imaginé que podía sentir tanto por alguien, Con vos descubrí que tengo un lado que supera cualquier expectativa amorosa que podía imaginar, que me encanta verte dormir y más cuando roncás, tanto que me nació un "te amo" por primera vez. La forma en la que sonreís cuando te hago mimos, esos ojos hermosos que tenés y la ternura con la que me mirás.<br><br>
+
+        No me voy a cansar de decirte que sos hermoso porque de verdad te veo y no me imagino una vida sin estar con vos como mi compañero de vida. Te elijo hoy, mañana y hasta el día que ya no esté más. Te voy a seguir eligiendo porque cuando te digo que te amo de verdad es un sentimiento que me nace del alma.<br><br>
+
+        Cada vez que te miro, en lo único que pienso es que quiero que seas igual de feliz o incluso más, y que quiero ser parte de que lo seas y de que todos los días progresemos juntos un poco más.<br><br>
+
+        Qué bueno que la suerte nos encontró preparados.<br><br>
+
+        Felices 6 meses, amor de mi vida. Son los primeros meses de toda una vida que nos queda.<br><br>
+
+        Te amo con todo mi ser.
+    </div>
+</section>
+
+<script>
+
+function verificar(){
+    const input = document.getElementById("password").value;
+
+    if(input === "17-08-2025"){
+        document.getElementById("bloqueo").style.display="none";
+        document.getElementById("pantalla1").classList.remove("hidden");
+
+        const iframe=document.getElementById("spotifyPlayer");
+        iframe.style.display="block";
+        iframe.src += "?autoplay=1";
+    }else{
+        document.getElementById("error").innerText="Esa no es nuestra fecha 🤍";
+    }
+}
+
+function mostrarGaleria(){
+    document.getElementById("pantalla1").classList.add("hidden");
+    document.getElementById("pantalla2").classList.remove("hidden");
+}
+
+let fotos=["foto1.jpeg","foto2.jpeg","foto3.jpeg"];
+let index=0;
+
+function siguienteFoto(){
+    index++;
+
+    if(index < fotos.length){
+        document.getElementById("fotoActual").src = fotos[index];
+    }else{
+        document.getElementById("pantalla2").classList.add("hidden");
+        document.getElementById("pantalla3").classList.remove("hidden");
+    }
+}
+
+const fechaInicio=new Date("2025-04-19T00:00:00");
+
+function actualizarContador(){
+    const ahora=new Date();
+    const diff=ahora-fechaInicio;
+
+    const dias=Math.floor(diff/(1000*60*60*24));
+    const horas=Math.floor((diff/(1000*60*60))%24);
+    const minutos=Math.floor((diff/(1000*60))%60);
+    const segundos=Math.floor((diff/1000)%60);
+
+    document.getElementById("contador").innerText =
+    dias+" días, "+horas+" horas, "+minutos+" minutos y "+segundos+" segundos juntos 🤍";
+}
+
+setInterval(actualizarContador,1000);
+actualizarContador();
+
+function mostrarCarta(){
+    document.getElementById("pantalla3").classList.add("hidden");
+    document.getElementById("pantalla4").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
